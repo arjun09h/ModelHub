@@ -5,12 +5,26 @@ import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
 import { Send } from 'lucide-react';
 import { ModelSelector } from './model-sector';
+import {useCreateChat} from "../../hooks/use-chats"
+import { toast } from 'sonner';
 
 const ChatMessageForm = ({ initialMessage, onMessageChange }) => {
     const { data: models, isPending } = useAiModels();
     const [selectedModel, setSelectedModel] = useState(models?.models[0].id);
     const [message, setMessage] = useState("");
-    const handleSubmit = async () => { };
+    const{mutateAsync,isPending:isChatPending} = useCreateChat();
+    const handleSubmit = async (e) => { 
+        try {
+            e.preventDefault();
+            await mutateAsync({content:message,model:selectedModel});
+            toast.success("Message Sent Successfully");
+        } catch (error) {
+            console.error("error sending message", error);
+            toast.error("Failed to send message")
+        } finally{
+            setMessage("")
+        }
+    };
    
 return (
     <div className="w-full max-w-3xl mx-auto px-4 pb-2">
@@ -26,7 +40,7 @@ return (
                 onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) {
                         e.preventDefault();
-                        handleSubmit();
+                        handleSubmit(e);
                     }
                 }}
                 className="min-h-25 max-h-62.5 resize-none border-0 bg-transparent px-4 py-4 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"

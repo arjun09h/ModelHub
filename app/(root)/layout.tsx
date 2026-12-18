@@ -7,6 +7,7 @@ import React from "react";
 import { getAllChat } from "@/modules/chat/action";
 
 const layout = ({ children }: { children: React.ReactNode }) => {
+    
     return (
         <Suspense fallback={<div>Loading ModelHub...</div>}>
             <AuthenticatedLayout>
@@ -29,7 +30,6 @@ async function AuthenticatedLayout({
         lastMessage: chat.messages[0]?.content ?? "No messages yet",
         updatedAt: chat.updatedAt,
     }));
-
     return (
         <div className="flex h-screen overflow-hidden">
             <ChatSidebar user={session.user} chats={formattedChats ?? []} />

@@ -18,7 +18,7 @@ export const useGetChatById = (chatId: string) => {
 }
 
 
-export const getCreateChat = () => {
+export const useCreateChat = () => {
     const queryClient = useQueryClient();
     const router = useRouter();
     return useMutation({
@@ -36,7 +36,7 @@ export const getCreateChat = () => {
     })
 }
 
-export const getDeleteChat = (chatId: string) => {
+export const useDeleteChat = (chatId: string) => {
     const queryClient = useQueryClient();
     const router = useRouter();
     return useMutation({
